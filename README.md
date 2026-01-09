@@ -5,8 +5,18 @@ A custom Title form field to allow you to set the Title and its sematic heading 
 ![Screenshot of the TitleField on a CTA block](./docs//images/screenshot.png)
 
 ## Usage
-Install via Composer:
+Install as a private composer repository by including it in the `composer.json` file like:
 
+```json
+    "repositories": {
+        "TitleField": {
+            "type": "git",
+            "url": "git@github.com:dannidickson/silverstripe-title-field.git"
+        }
+    },
+```
+
+Then require the module 
 ```bash
 composer require dannidickson/silverstripe-title-field
 ```
