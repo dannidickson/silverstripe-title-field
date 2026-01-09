@@ -1,5 +1,5 @@
 {
-  "name": "silverstripe-module-skeleton",
+  "name": "silverstripe-title-field",
   "engines": {
     "node": ">=18.x"
   },
