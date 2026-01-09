@@ -1,6 +1,6 @@
 {
     "name": "dannidickson/silverstripe-title-field",
-    "description": "A skeleton for Silverstripe CMS modules.",
+    "description": "Title form field to set the Title and its DOM heading level",
     "type": "silverstripe-vendormodule",
     "keywords": [
         "silverstripe",
