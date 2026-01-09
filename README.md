@@ -1,39 +1,95 @@
-# TitleField
+# SilverStripe Title Field
 
-## Getting Started
-This module gives you a `TitleField` which has the Text field and a dropdown with the heading levels
+A custom Title form field to allow you to set the Title and its sematic heading level in one field. It includes h1 - h6, paragraph and option to not display the Title
 
-## Installation
-```sh
+![Screenshot of the TitleField on a CTA block](./docs//images/screenshot.png)
+
+## Usage
+Install via Composer:
+
+```bash
 composer require dannidickson/silverstripe-title-field
 ```
 
-## Usage
-Add the `DisplayTitleExtension` to hide the TitleLevel field by default 
+### Basic Implementation
 
-``` yaml
-# config/extensions.yaml
+Add the `DisplayTitleExtension` to your DataObject or Page:
+
+```yaml
+# app/_config/extensions.yml
 Page:
   extensions:
     - dannidickson\TitleField\Extensions\DisplayTitleExtension
 ```
 
-Inside your template you use the `DisplayTitleField` include like:
+Replace the existing Title text field, with the `TitleField`
+
+```php
+use dannidickson\TitleField\Forms\TitleField;
+public function getCMSFields()
+{
+    $fields = parent::getCMSFields();
+    
+    // Note: there is a TitleLevel field, which is removed via the DisplayTitleExtension
+    $fields->removeByName(['Title']);
+
+    $fields->addFieldsToTab('Root.Main', [
+        TitleField::create('Title', 'Page Title')
+    ]);
+
+    return $fields;
+}
+```
+
+### Template Usage
+
+Use the `DisplayTitleField` include in your templates:
+
 ```ss
-    <% include DisplayTitleField ExtraClass="cta-block__title" %>
+<% include DisplayTitleField %>
 ```
 
-It will render like so, assuming the TitleLevel is "Heading 3"
+With custom CSS classes:
+
+```ss
+<% include DisplayTitleField ExtraClass="cta-block__title" %>
 ```
-<h3 class="h3 cta-block__title">Title</h3>
+
+This renders like so (assuming the Heading is set as a `h3`)
+```html
+<h3 class="h3 cta-block__title">Your Title Here</h3>
 ```
 
-## Documentation
+#### Restricting Heading Levels
+You can limit the heading levels like:
 
-- [Documentation readme](docs/en/README.md)
+```php
+TitleField::create('Title', 'CTA Block Title')
+    ->disallowedLevels(['h1', 'paragraph', 'hidden'])
+```
 
+This will only display the h2-h6 options
 
-## Development notes
-- If you need to build your css or js and are using components, injector, scss variables, etc from `silverstripe/admin`:
-  - Ensure that `silverstripe/admin` is installed with `composer install --prefer-source` instead of the default `--prefer-dist` (you can use `composer reinstall silverstripe/admin --prefer-source` if you already installed it)
-  - If you are relying on additional dependencies from `silverstripe/admin` instead of adding them as dependencies in your `package.json` file, you need to install third party dependencies in `silverstripe/admin` by running `yarn install` in the `vendor/silverstripe/admin/` directory.
+## Development
+- Building Frontend Assets `yarn build`
+- Dev assets `yarn watch`
+- PHP unit tests `vendor/bin/phpunit`
+- Javascript tests `yarn test`
+
+### Development Notes
+If you're making any changes, this module does include changes
+
+`TODO, the styles are minor enough to not warrant the webpack build`
+
+If building CSS/JS with dependencies from `silverstripe/admin`:
+
+* Install `silverstripe/admin` with source files:
+  ```bash
+  composer reinstall silverstripe/admin --prefer-source
+  ```
+
+* Install third-party dependencies in `silverstripe/admin`:
+  ```bash
+  cd vendor/silverstripe/admin/
+  yarn install
+  ```
